@@ -1,0 +1,40 @@
+<div class="bg-white shadow-md rounded-lg overflow-hidden">
+      <div class="px-6 py-4 bg-gray-50 border-b">
+        <h2 class="text-xl font-semibold text-gray-800">Cursos Disponibles</h2>
+      </div>
+
+      <div class="divide-y divide-gray-200">
+        @for (course of courses(); track course.id) {
+          <div class="px-6 py-4 hover:bg-gray-50 transition-colors">
+            <div class="flex justify-between items-center">
+              <div>
+                <h3 class="text-lg font-medium text-gray-900">{{ course.name }}</h3>
+                <div class="mt-1 flex items-center space-x-4 text-sm text-gray-600">
+                  <span>Duración: {{ course.duration }} horas</span>
+                  <span>Nivel: {{ course.level }}</span>
+                  <span>Cuatrimestre: {{ course.semester }}</span>
+                </div>
+              </div>
+              <div class="flex space-x-2">
+                <button 
+                  (click)="onEdit.emit(course)"
+                  class="px-3 py-1 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+                >
+                  Editar
+                </button>
+                <button 
+                  (click)="onDelete.emit(course.id)"
+                  class="px-3 py-1 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors"
+                >
+                  Eliminar
+                </button>
+              </div>
+            </div>
+          </div>
+        } @empty {
+          <div class="px-6 py-8 text-center text-gray-500">
+            No hay cursos disponibles
+          </div>
+        }
+      </div>
+    </div>

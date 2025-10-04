@@ -1,0 +1,83 @@
+ <div class="bg-white shadow-md rounded-lg p-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-6">
+        {{ course() ? 'Editar Curso' : 'Nuevo Curso' }}
+      </h2>
+      
+      <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" class="space-y-4">
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700">Nombre del curso</label>
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          />
+          @if (courseForm.get('name')?.invalid && courseForm.get('name')?.touched) {
+            <p class="mt-1 text-sm text-red-600">El nombre es requerido</p>
+          }
+        </div>
+
+        <div>
+          <label for="duration" class="block text-sm font-medium text-gray-700">Duración (horas)</label>
+          <input
+            type="number"
+            id="duration"
+            formControlName="duration"
+            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            min="1"
+          />
+          @if (courseForm.get('duration')?.invalid && courseForm.get('duration')?.touched) {
+            <p class="mt-1 text-sm text-red-600">La duración debe ser mayor a 0</p>
+          }
+        </div>
+
+        <div>
+          <label for="level" class="block text-sm font-medium text-gray-700">Nivel</label>
+          <select
+            id="level"
+            formControlName="level"
+            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          >
+            <option value="">Seleccione un nivel</option>
+            <option value="Básico">Básico</option>
+            <option value="Intermedio">Intermedio</option>
+            <option value="Avanzado">Avanzado</option>
+          </select>
+          @if (courseForm.get('level')?.invalid && courseForm.get('level')?.touched) {
+            <p class="mt-1 text-sm text-red-600">El nivel es requerido</p>
+          }
+        </div>
+
+        <div>
+          <label for="semester" class="block text-sm font-medium text-gray-700">Cuatrimestre</label>
+          <input
+            type="number"
+            id="semester"
+            formControlName="semester"
+            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            min="1"
+            max="8"
+          />
+          @if (courseForm.get('semester')?.invalid && courseForm.get('semester')?.touched) {
+            <p class="mt-1 text-sm text-red-600">El cuatrimestre debe estar entre 1 y 8</p>
+          }
+        </div>
+
+        <div class="flex justify-end space-x-3 pt-4">
+          <button
+            type="button"
+            (click)="onCancel.emit()"
+            class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition-colors"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            [disabled]="courseForm.invalid"
+            class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-400 transition-colors"
+          >
+            {{ course() ? 'Actualizar' : 'Crear' }} Curso
+          </button>
+        </div>
+      </form>
+    </div>
